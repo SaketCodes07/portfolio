@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 6. Project Filters System
   initProjectFilters();
+
+  // 7. Live LeetCode Stats Sync
+  initLeetCodeStats();
 });
 
 function initMobileNav() {
@@ -125,6 +128,12 @@ function initScrollReveal() {
   const revealElements = document.querySelectorAll('.reveal, .card, .block, .timeline-item');
   if (!revealElements.length) return;
 
+  // Fallback: if IntersectionObserver never fires (e.g. content already in view on load),
+  // force-show all elements after 800ms to prevent invisible content
+  const fallbackTimer = setTimeout(() => {
+    revealElements.forEach(el => el.classList.add('visible'));
+  }, 800);
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -133,11 +142,20 @@ function initScrollReveal() {
       }
     });
   }, {
-    threshold: 0.08,
-    rootMargin: '0px 0px -30px 0px'
+    threshold: 0,           // trigger as soon as 1px enters viewport
+    rootMargin: '0px 0px 0px 0px'
   });
 
   revealElements.forEach(el => observer.observe(el));
+
+  // Cancel fallback if observer fires quickly
+  revealElements.forEach(el => {
+    const originalAdd = el.classList.add.bind(el.classList);
+    el.classList.add = (...args) => {
+      if (args.includes('visible')) clearTimeout(fallbackTimer);
+      originalAdd(...args);
+    };
+  });
 }
 
 function initCertLightbox() {
@@ -256,4 +274,83 @@ function initProjectFilters() {
       });
     });
   });
+function initLeetCodeStats() {
+  const totalEls = document.querySelectorAll('[data-leetcode-total]');
+  const totalTextEls = document.querySelectorAll('[data-leetcode-total-text]');
+  const easyEls = document.querySelectorAll('[data-leetcode-easy]');
+  const mediumEls = document.querySelectorAll('[data-leetcode-medium]');
+  const hardEls = document.querySelectorAll('[data-leetcode-hard]');
+  const aboutTagEls = document.querySelectorAll('[data-leetcode-about-tag]');
+
+  if (!totalEls.length && !totalTextEls.length && !easyEls.length && !aboutTagEls.length) return;
+
+  const updateUI = (stats) => {
+    if (!stats || typeof stats.total !== 'number' || stats.total <= 0) return;
+
+    totalEls.forEach(el => { el.textContent = `${stats.total}+`; });
+    totalTextEls.forEach(el => { el.textContent = `${stats.total}+ problems`; });
+    easyEls.forEach(el => { el.textContent = `${stats.easy} Easy`; });
+    mediumEls.forEach(el => { el.textContent = `${stats.medium} Medium`; });
+    hardEls.forEach(el => { el.textContent = `${stats.hard} Hard`; });
+    aboutTagEls.forEach(el => { el.textContent = `DSA in C++ (${stats.total}+ Solved)`; });
+  };
+
+  // 1. Instant update from localStorage cache if available
+  try {
+    const cached = localStorage.getItem('leetcode_stats_cache');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      updateUI(parsed.stats);
+    }
+  } catch (e) {}
+
+  // 2. Fetch fresh live stats from API endpoints
+  const endpoints = [
+    'https://alfa-leetcode-api.onrender.com/userProfile/CYfuDA9UeS',
+    'https://leetcode-stats-api.herokuapp.com/CYfuDA9UeS',
+    'http://localhost:8000/api/leetcode-stats'
+  ];
+
+  async function fetchStats() {
+    for (const url of endpoints) {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) continue;
+        const data = await res.json();
+
+        let stats = null;
+        if (data.totalSolved !== undefined) {
+          stats = {
+            total: Number(data.totalSolved),
+            easy: Number(data.easySolved ?? 0),
+            medium: Number(data.mediumSolved ?? 0),
+            hard: Number(data.hardSolved ?? 0)
+          };
+        } else if (data.total !== undefined) {
+          stats = {
+            total: Number(data.total),
+            easy: Number(data.easy ?? 0),
+            medium: Number(data.medium ?? 0),
+            hard: Number(data.hard ?? 0)
+          };
+        }
+
+        if (stats && stats.total > 0) {
+          updateUI(stats);
+          try {
+            localStorage.setItem('leetcode_stats_cache', JSON.stringify({ stats, updated: Date.now() }));
+          } catch (e) {}
+          break;
+        }
+      } catch (err) {
+        // Try next fallback endpoint
+      }
+    }
+  }
+
+  fetchStats();
 }

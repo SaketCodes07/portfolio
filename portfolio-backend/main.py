@@ -16,6 +16,10 @@ from datetime import datetime, timezone
 from email.mime.text import MIMEText
 from contextlib import contextmanager
 
+import time
+import urllib.request
+import json
+
 from fastapi import FastAPI, Form, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
@@ -37,6 +41,11 @@ NOTIFY_EMAIL = os.getenv("NOTIFY_EMAIL", "")
 ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",")]
 
 app = FastAPI(title="Saket Saurabh — Portfolio Backend")
+
+_cached_leetcode_stats = {
+    "data": None,
+    "timestamp": 0.0
+}
 
 app.add_middleware(
     CORSMiddleware,
@@ -150,3 +159,54 @@ def list_messages(x_admin_key: str = Header(default="")):
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/api/leetcode-stats")
+def get_leetcode_stats(username: str = "CYfuDA9UeS"):
+    """Fetches live LeetCode submission statistics and caches them for 15 minutes."""
+    current_time = time.time()
+    if _cached_leetcode_stats["data"] and (current_time - _cached_leetcode_stats["timestamp"] < 900):
+        return _cached_leetcode_stats["data"]
+
+    query = """
+    query getUserProfile($username: String!) {
+      matchedUser(username: $username) {
+        username
+        submitStats: submitStatsGlobal {
+          acSubmissionNum {
+            difficulty
+            count
+            submissions
+          }
+        }
+      }
+    }
+    """
+    req = urllib.request.Request(
+        "https://leetcode.com/graphql",
+        data=json.dumps({"query": query, "variables": {"username": username}}).encode("utf-8"),
+        headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+            matched = raw.get("data", {}).get("matchedUser")
+            if not matched:
+                raise HTTPException(status_code=404, detail="LeetCode user not found")
+
+            subs = matched.get("submitStats", {}).get("acSubmissionNum", [])
+            stats = {"total": 0, "easy": 0, "medium": 0, "hard": 0}
+            for s in subs:
+                diff = s.get("difficulty", "").lower()
+                if diff == "all":
+                    stats["total"] = s.get("count", 0)
+                elif diff in stats:
+                    stats[diff] = s.get("count", 0)
+
+            _cached_leetcode_stats["data"] = stats
+            _cached_leetcode_stats["timestamp"] = current_time
+            return stats
+    except Exception as exc:
+        if _cached_leetcode_stats["data"]:
+            return _cached_leetcode_stats["data"]
+        return {"total": 100, "easy": 72, "medium": 24, "hard": 4, "fallback": True}

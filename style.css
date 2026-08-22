@@ -874,11 +874,18 @@ h1.hero-title {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.6s ease, transform 0.6s ease;
+  /* Safety net: force visible after 1.5s even if JS observer doesn't fire */
+  animation: revealFallback 0s 1.5s forwards;
+}
+
+@keyframes revealFallback {
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+  animation: none;
 }
 
 /* Responsive */
