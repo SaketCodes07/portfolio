@@ -1178,3 +1178,47 @@ h1.hero-title {
     width: 100%;
   }
 }
+
+
+/* ---- Accessibility & global footer ---- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20000;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #04121c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.site-footer {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding: 1.5rem 1.5rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+.site-footer .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.site-footer .footer-links a { color: var(--text-secondary); text-decoration: none; transition: color 0.2s ease; }
+.site-footer .footer-links a:hover { color: #38bdf8; }

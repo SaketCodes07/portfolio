@@ -1,8 +1,8 @@
 """
 Portfolio contact-form backend.
 
-Replaces the Google Apps Script endpoint used in hire.html with a small
-FastAPI service that:
+Optional self-hosted alternative to the Formspree endpoint that hire.html
+currently uses. A small FastAPI service that:
   - accepts the same form fields the frontend already sends
   - stores every submission in a local SQLite database
   - emails you a notification (optional — skipped if SMTP env vars are blank)
@@ -37,7 +37,7 @@ SMTP_PASS = os.getenv("SMTP_PASS", "")
 NOTIFY_EMAIL = os.getenv("NOTIFY_EMAIL", "")
 
 # Comma-separated list of origins allowed to call this API, e.g.
-# "https://saketsaurabh07.github.io,https://saketsaurabh.dev"
+# "https://saketcodes07.github.io"
 ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",")]
 
 app = FastAPI(title="Saket Saurabh — Portfolio Backend")
@@ -209,4 +209,4 @@ def get_leetcode_stats(username: str = "CYfuDA9UeS"):
     except Exception as exc:
         if _cached_leetcode_stats["data"]:
             return _cached_leetcode_stats["data"]
-        return {"total": 100, "easy": 72, "medium": 24, "hard": 4, "fallback": True}
+        return {"total": 157, "easy": 114, "medium": 39, "hard": 4, "fallback": True}

@@ -277,6 +277,8 @@ function initProjectFilters() {
       });
     });
   });
+}
+
 function initLeetCodeStats() {
   const totalEls = document.querySelectorAll('[data-leetcode-total]');
   const totalTextEls = document.querySelectorAll('[data-leetcode-total-text]');
@@ -310,8 +312,7 @@ function initLeetCodeStats() {
   // 2. Fetch fresh live stats from API endpoints
   const endpoints = [
     'https://alfa-leetcode-api.onrender.com/userProfile/CYfuDA9UeS',
-    'https://leetcode-stats-api.herokuapp.com/CYfuDA9UeS',
-    'http://localhost:8000/api/leetcode-stats'
+    'https://leetcode-stats-api.herokuapp.com/CYfuDA9UeS'
   ];
 
   async function fetchStats() {
@@ -391,15 +392,15 @@ function initProjectReportModal() {
       workflow: [
         { step: 'Dataset & Training', detail: 'Trained Random Forest Regressor (~100 decision trees, R² ≈ 0.805) on 20,640 California census records.' },
         { step: 'Model Persistence', detail: 'Serialized model artifacts and feature columns to .joblib files for O(1) server startup loading.' },
-        { step: 'FastAPI REST Service', detail: 'Exposes 11 REST endpoints across 5 modules (Prediction, Batch CSV, Student Marks, Loan Engine, Customer Analytics).' },
-        { step: 'Validation & CSV Stream', detail: 'Pydantic v2 schemas enforce field constraints (422 responses). StreamingResponse with io.StringIO returns enriched batch CSV files.' },
-        { step: 'CI/CD & Cloud Deploy', detail: 'Automated GitHub Actions workflow deploys static frontend to GitHub Pages; Python ASGI backend runs on Render.' }
+        { step: 'FastAPI REST Service', detail: 'Serves /predict (single record) and /predict-file (batch CSV), plus /health and teaching endpoints for path parameters, query parameters and request-body validation.' },
+        { step: 'Validation & CSV Stream', detail: 'Pydantic schemas validate inputs (range checks on latitude/longitude, positive features). StreamingResponse returns the batch CSV with a prediction for every valid row.' },
+        { step: 'Deployment', detail: 'Static dashboard hosted on GitHub Pages; FastAPI backend hosted on Render.' }
       ],
       highlights: [
-        '11 REST endpoints with auto-generated OpenAPI / Swagger UI docs (/docs)',
+        'Auto-generated OpenAPI / Swagger UI (/docs) and ReDoc documentation',
         'Supports single-record JSON inference and multi-row batch CSV predictions',
-        '9 automated integration tests covering ML inference correctness and API responses',
-        'Complete frontend & backend decoupling with CORS middleware support'
+        'Input validation plus checks for file extension, missing columns and empty uploads',
+        'Automated endpoint test script (test_endpoints.py); frontend and backend fully decoupled with CORS'
       ],
       links: [
         { label: 'Live Studio', url: 'https://saket-saurabh-07.github.io/FastAPI-Project_MLmodel-deployement/', icon: 'fa-arrow-up-right-from-square' },
@@ -412,15 +413,16 @@ function initProjectReportModal() {
       meta: 'July 2026 · HTML, CSS, JavaScript (ES6+), GitHub API, Local Storage',
       overview: 'Geetlit is a browser-based developer productivity tool that automates LeetCode progress tracking. It eliminates manual record keeping by capturing solved problem metadata and synchronizing formatted Markdown logs directly to a target GitHub repository.',
       workflow: [
-        { step: 'Problem Capture', detail: 'Captures LeetCode problem title, submission code, difficulty tag, and timestamp.' },
-        { step: 'Markdown Log Gen', detail: 'Generates structured Markdown files with formatted code blocks and complexity notes.' },
-        { step: 'GitHub API Sync', detail: 'Uses GitHub REST API via Personal Access Tokens to commit files directly to repository.' },
-        { step: 'Local Storage State', detail: 'Maintains user configuration and synchronization state in browser LocalStorage.' }
+        { step: 'Problem Entry', detail: 'You enter the problem number and an optional title; Geetlit records the exact date and time of completion.' },
+        { step: 'Markdown Log Gen', detail: 'Generates a formatted Markdown log file for each solved problem.' },
+        { step: 'GitHub API Sync', detail: 'Commits the log to your chosen user/org, repository, branch and folder through the GitHub REST API using fine-grained personal access tokens.' },
+        { step: 'Local Storage State', detail: 'Keeps configuration and sync state in browser Local Storage; failed syncs stay pending so they can be retried.' }
       ],
       highlights: [
-        'Automates GitHub repository commits without requiring a custom backend server',
-        'Client-side Local Storage persistence for offline state management',
-        'Structured Markdown generator for clean competitive programming logs'
+        'No custom backend: the browser talks directly to the GitHub REST API',
+        'Bulk import for existing history, as a single commit or one file per problem',
+        'Live URL preview, Synced / Pending / Error status indicators and toast notifications',
+        'Data stays in the browser, so clearing site data deletes unsynced logs (documented caution)'
       ],
       links: [
         { label: 'GitHub Repo', url: 'https://github.com/SAKET-SAURABH-07/Geetlit', icon: 'fa-arrow-up-right-from-square' }
@@ -430,18 +432,18 @@ function initProjectReportModal() {
       title: 'TactiVision-AI — Tactical Video Analytics',
       badge: 'Latest · AI / Computer Vision',
       meta: 'July 2026 · Python, YOLOv8, OpenCV, Computer Vision, Object Tracking',
-      overview: 'TactiVision-AI is an AI-powered football video analytics system leveraging computer vision and object detection algorithms to extract spatial data, tracking vectors, and tactical visual insights from football match footage.',
+      overview: 'TactiVision-AI (also called OpenShape AI) is a football player detection, tracking and team-classification pipeline built on YOLOv8 and ByteTrack, structured as a clean, modular object-oriented codebase.',
       workflow: [
-        { step: 'Video Stream Capture', detail: 'Reads high-framerate football match video feeds using OpenCV.' },
-        { step: 'YOLOv8 Object Detection', detail: 'Detects players, referees, and the ball with bounding box spatial coordinates.' },
-        { step: 'Multi-Object Tracking', detail: 'Assigns persistent tracking IDs across consecutive frames to analyze movement.' },
-        { step: 'Team Classification', detail: 'Groups players into teams based on jersey visual color clustering.' },
-        { step: 'Tactical Analysis', detail: 'Generates player speed metrics, movement heatmaps, and spatial team distribution.' }
+        { step: 'FootballDetector', detail: 'Runs YOLOv8 tracking inference (ByteTrack) on every frame; the model is loaded once and reused.' },
+        { step: 'TeamClassifier', detail: 'Extracts each player\'s dominant jersey colour (grass-filtered), caches it by track ID and clusters colours into stable Team A / Team B labels.' },
+        { step: 'TacticalAnalyzer', detail: 'Architectural hook for future tactical analysis such as formations and connection graphs; currently a pass-through.' },
+        { step: 'Visualizer', detail: 'Draws team-coloured bounding boxes, track IDs and team labels onto each frame.' }
       ],
       highlights: [
-        'Real-time deep learning object detection using YOLOv8',
-        'Persistent player identity tracking across video frames',
-        'Visual team color clustering and tactical heatmap synthesis'
+        'PlayerTracker orchestrates all four stages and owns video I/O; main.py is a thin entry point',
+        'Single config.py as the source of truth for model, confidence, paths and team colours',
+        'Re-clusters team colours only when a new track ID appears, keeping labels stable',
+        'Built through a structured, approval-driven refactor for maintainability'
       ],
       links: [
         { label: 'GitHub Repo', url: 'https://github.com/SAKET-SAURABH-07/TactiVision-AI', icon: 'fa-arrow-up-right-from-square' }
@@ -472,16 +474,16 @@ function initProjectReportModal() {
       title: 'Signboard Recognition System',
       badge: 'Industrial LOR · Computer Vision',
       meta: 'July 2025 – September 2025 · Python, YOLOv8x, OpenCV',
-      overview: 'Real-time traffic signboard detection and classification system developed using YOLOv8x object detection architecture. Recognized with an official Letter of Recommendation from GTBIT for technical excellence.',
+      overview: 'Industrial-training team project (with Simran and Payoli) building a real-time traffic signboard detector with YOLOv8x and OpenCV. My role: Machine Learning Model Trainer & Data Analyst, covering EDA, annotation checks, training, tuning, evaluation and model handover to the Streamlit app.',
       workflow: [
-        { step: 'Dataset Preparation', detail: 'Curated and annotated traffic signboard dataset covering mandatory, cautionary, and informatory signs.' },
-        { step: 'YOLOv8x Model Training', detail: 'Trained extra-large YOLOv8x model architecture for high detection accuracy.' },
-        { step: 'Real-Time Inference', detail: 'Processed live webcam/video feeds with OpenCV bounding box visualization and class alerts.' }
+        { step: 'EDA & Validation', detail: 'Analysed class distribution, checked for imbalance and validated annotations on a 2,390-image multi-condition road-sign dataset.' },
+        { step: 'YOLOv8x Training', detail: 'Configured, trained and hyperparameter-tuned YOLOv8x; compared multiple experiments to pick the best model.' },
+        { step: 'Evaluation', detail: 'Measured precision, recall, F1 and mAP, then handed the final model over for integration into the Streamlit application.' }
       ],
       highlights: [
-        'Earned official Letter of Recommendation from GTBIT department faculty',
-        'High mAP@0.5 detection accuracy across diverse road sign classes',
-        'Real-time frame processing optimized for driver assistance systems'
+        'mAP@0.5 of 95.2%, precision 93.8%, recall 91.5%',
+        'Official Letter of Recommendation from GTBIT (Oct 2025)',
+        'Co-authored research paper: Road Signs Detection Using Deep Learning-Based Object Detection Techniques'
       ],
       links: [
         { label: 'GitHub Repo', url: 'https://github.com/SAKET-SAURABH-07/Road_Signs_Detection_HE3', icon: 'fa-arrow-up-right-from-square' }
@@ -494,14 +496,14 @@ function initProjectReportModal() {
       overview: 'Machine learning web application designed to predict student academic performance. Benchmarked 5 regression algorithms on 900+ student records to identify the optimal predictive model.',
       workflow: [
         { step: 'Data Collection', detail: 'Analyzed 900+ anonymized student academic performance records.' },
-        { step: 'Model Benchmarking', detail: 'Evaluated 5 regression algorithms (Linear, Ridge, Decision Tree, Random Forest, Gradient Boosting).' },
-        { step: 'Evaluation & Selection', detail: 'Selected Random Forest Regressor based on highest R² score and lowest MSE.' },
-        { step: 'Streamlit Deployment', detail: 'Deployed user-facing interactive web dashboard on Streamlit Community Cloud.' }
+        { step: 'Model Benchmarking', detail: 'Evaluated 5 regression models: Linear Regression, Ridge, Lasso, Random Forest and SVR.' },
+        { step: 'Evaluation & Selection', detail: 'Chose the best model by R² score and MSE; saved the final model and scaler with Joblib.' },
+        { step: 'Streamlit Deployment', detail: 'Deployed an interactive Streamlit app with sliders for inputs, instant prediction and a graph comparing the result with other students.' }
       ],
       highlights: [
-        'Benchmarked 5 distinct ML regression models before deployment',
-        'Tested on 900+ real student performance dataset records',
-        'Deployed live web app with interactive subject input forms'
+        'Benchmarked 5 regression models before deployment',
+        'Model and scaler persisted with Joblib for deployment',
+        'Live web app with slider inputs and a dynamic comparison graph'
       ],
       links: [
         { label: 'Live Streamlit App', url: 'https://cgpa-predictor-made-by-saketsaurabh.streamlit.app/', icon: 'fa-arrow-up-right-from-square' }
@@ -586,20 +588,113 @@ function initProjectReportModal() {
         { label: 'Download APK', url: 'https://www.dropbox.com/scl/fi/dj7hgouyiwnpwlt4uytoz/texttospeech.apk?rlkey=obk1rwci66y99ydey8egxhovl&st=l0ah8li1&dl=0', icon: 'fa-download' }
       ]
     },
+    'aster-row': {
+      title: 'Aster & Row — AI Customer Support Agent',
+      badge: 'GenAI · Backend · Evaluation',
+      meta: '2026 · Python 3.12, FastAPI, BM25 retrieval, PyYAML, pytest',
+      overview: 'An evaluated, grounded and privacy-safe AI support agent for a fictional ecommerce brand. It copes with conflicting and superseded policy documents, prompt injections hidden in documents, private order fields and multi-turn context.',
+      workflow: [
+        { step: 'Knowledge Base Ingestion', detail: 'Parses YAML frontmatter (status, effective date, authority, supersedes) and chunks Markdown by heading hierarchy.' },
+        { step: 'Metadata-Aware Retrieval', detail: 'BM25 index with heading boosts that favours active official policies and penalises superseded ones; flags source conflicts and abstains when unsupported.' },
+        { step: 'Safe Order Lookup', detail: 'A deterministic order tool strips PII and internal fields before anything reaches the model.' },
+        { step: 'Guardrails & Tracing', detail: 'Safety guard against prompt injection, session memory, JSON tracing, and a pluggable LLM backend (OpenAI, Gemini or Anthropic).' }
+      ],
+      highlights: [
+        '22-case evaluation suite: baseline 11/22 (50%) improved to 22/22',
+        '23 unit and integration tests passing',
+        'Bug Diary documenting 4 root-caused defects, each with a fix and regression test',
+        'REST API (POST /api/chat, GET /api/orders/{id}) plus CLI and demo script'
+      ],
+      links: []
+    },
+    'resumatch': {
+      title: 'ResuMatch — AI Resume ↔ Job Description Matcher',
+      badge: 'GenAI · Automation',
+      meta: '2026 · n8n, Docker, Groq (gpt-oss-120b), Cloudflare Tunnel, MCP',
+      overview: 'A 15-node n8n workflow that scores one resume against many job-description PDFs using grounded, anti-hallucination prompting and a schema-enforced structured output.',
+      workflow: [
+        { step: 'Ingestion & Extraction', detail: 'A form accepts one resume and N job-description PDFs; text is extracted in memory.' },
+        { step: 'Validation Guardrails', detail: 'Inputs are validated, and each JD is processed in isolation so one bad PDF does not fail the batch.' },
+        { step: 'Structured LLM Chain', detail: 'Groq-hosted model returns schema-enforced JSON; prompt rules score only explicit requirements and never invent experience.' },
+        { step: 'Report', detail: 'Produces a Markdown comparison report with matched skills, gaps and evidence citations.' }
+      ],
+      highlights: [
+        'Benchmark run: 84/100 match, 14 matched skills, 5 gaps and 6 evidence citations in about 2.1 s',
+        'Runs in Docker, exposed over HTTPS with a Cloudflare Tunnel (no port forwarding)',
+        'Interactive Excalidraw architecture diagram included in the repo'
+      ],
+      links: [
+        { label: 'GitHub Repo', url: 'https://github.com/SAKET-SAURABH-07/n8n-ResuMatch-Project-', icon: 'fa-arrow-up-right-from-square' }
+      ]
+    },
+    'fake-job': {
+      title: 'Fake Job Posting Detection',
+      badge: 'NLP · Machine Learning',
+      meta: '2026 · Python, scikit-learn, XGBoost, NLTK, TF-IDF, JavaScript, Chart.js',
+      overview: 'End-to-end NLP pipeline that classifies job postings as real or fraudulent. It was my 3Skill internship capstone, with a model that runs entirely in the browser.',
+      workflow: [
+        { step: 'Data & Preprocessing', detail: 'EMSCAD dataset of 17,880 postings (95.2% genuine, 4.8% fraudulent); tokenisation, lemmatisation and stop-word removal.' },
+        { step: 'Features & Models', detail: '5,000 TF-IDF features; seven algorithms benchmarked with GridSearchCV tuning.' },
+        { step: 'Evaluation', detail: 'Accuracy, precision, recall, F1 and ROC-AUC. Best model: Linear SVM with F1 0.836, 98.6% accuracy and ROC-AUC 0.987.' },
+        { step: 'Browser Deployment', detail: 'A Logistic Regression model, chosen deliberately because its weights export to JSON, gives instant predictions on GitHub Pages with no server.' }
+      ],
+      highlights: [
+        'Honest deployment trade-off: the browser model favours recall (87.3%) over precision',
+        'Interactive dashboard with model comparison and EDA charts',
+        'Fully static deployment on GitHub Pages'
+      ],
+      links: []
+    },
+    'cpu-lab': {
+      title: 'CPU Inference Lab — LLM Benchmarking',
+      badge: 'LLM Systems · Benchmarking',
+      meta: 'Oct 2026 · Python, llama.cpp, Qwen2.5-0.5B (Q4_K_M)',
+      overview: 'A reproducible lab asking what actually limits LLM speed on a plain desktop CPU. Every hypothesis is committed before each run, and results ship with raw data and environment snapshots.',
+      workflow: [
+        { step: 'Predict First', detail: 'Predictions are written to docs/predictions.md before any benchmark and never edited afterwards.' },
+        { step: 'Reproducible Runs', detail: 'Pinned llama.cpp build, SHA-256 hashes for artifacts, and a JSON snapshot of the hardware and software environment.' },
+        { step: 'Honest Statistics', detail: 'Mean, sample standard deviation and CV are recomputed from raw per-repetition samples and cross-checked against llama-bench.' }
+      ],
+      highlights: [
+        'Baseline on an i5-12400F: about 344.5 tok/s prefill and 45.4 tok/s decode',
+        'One prediction missed (decode came out faster than the memory-bandwidth ceiling) and is documented as an open question',
+        'Analysis code covered by unit tests using hand-verifiable values'
+      ],
+      links: [
+        { label: 'GitHub Repo', url: 'https://github.com/SAKET-SAURABH-07/cpu-inference-ollama_lab', icon: 'fa-arrow-up-right-from-square' }
+      ]
+    },
+    'flyrank-search': {
+      title: 'Search Intelligence — FlyRank AI Internship',
+      badge: 'Internship · Applied ML',
+      meta: 'Jul – Sep 2026 · Python, Pandas, NumPy, scikit-learn',
+      overview: 'Internship project on anonymised search data: predicting search-trend direction and flagging potential search decay, then turning the results into ranked, data-driven recommendations.',
+      workflow: [
+        { step: 'Data Preparation', detail: 'Preprocessing and feature engineering on the search dataset.' },
+        { step: 'Modelling', detail: 'Supervised models validated with time-aware splits to avoid leakage.' },
+        { step: 'Evaluation & Recommendations', detail: 'Performance evaluation, then ranked recommendations.' },
+        { step: 'Documentation', detail: 'Methodology, results, limitations and reproducibility written up as a public research artifact.' }
+      ],
+      highlights: [
+        'Time-aware validation instead of random splits',
+        'Completion certificate: AI Fluency + Machine Learning (Sep 2026)'
+      ],
+      links: []
+    },
     'portfolio-website': {
       title: 'Software Engineer & Full-Stack Portfolio',
       badge: 'Web Engineering',
       meta: 'HTML5, CSS3, JavaScript (ES6+), Python FastAPI, SQLite, GitHub Pages',
-      overview: 'Central showcase portfolio website designed with a dark glassmorphic UI system, 3D tilt interactions, live LeetCode stats synchronization, detailed project report modal architecture, and contact backend API.',
+      overview: 'Central showcase portfolio with a dark glassmorphic UI, 3D tilt interactions, project and certificate lightboxes, project filters, live LeetCode stats and a working contact form.',
       workflow: [
-        { step: 'Glassmorphic Frontend', detail: 'Structured with semantic HTML5, CSS variables, tilt animations, and scroll reveal.' },
-        { step: 'Live LeetCode Sync', detail: 'Client-side script fetching live LeetCode submission statistics with LocalStorage caching.' },
-        { step: 'FastAPI Contact Backend', detail: 'Python FastAPI backend service storing messages in SQLite with optional SMTP notifications.' }
+        { step: 'Glassmorphic Frontend', detail: 'Semantic HTML5, CSS variables, tilt animations and scroll reveal, responsive down to phone width.' },
+        { step: 'Live LeetCode Sync', detail: 'Client-side script that fetches LeetCode statistics and caches them in Local Storage.' },
+        { step: 'Contact Form', detail: 'Form submissions are delivered through Formspree. The repo also includes an optional FastAPI + SQLite contact backend.' }
       ],
       highlights: [
         'Responsive dark-theme architecture with custom CSS variables',
-        'Live background auto-sync for LeetCode problem solving stats',
-        'FastAPI contact-form backend service with SQLite database'
+        'Accessible modals (Escape to close, focus return) and a mobile navigation menu',
+        'Optional FastAPI contact backend with SQLite storage and SMTP notifications'
       ],
       links: [
         { label: 'Live Site', url: 'https://saketcodes07.github.io', icon: 'fa-arrow-up-right-from-square' },
