@@ -43,7 +43,7 @@ function initMobileNav() {
   const toggleBtn = document.createElement('button');
   toggleBtn.className = 'mobile-nav-toggle';
   toggleBtn.setAttribute('aria-label', 'Toggle Navigation');
-  toggleBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  toggleBtn.innerHTML = '<span aria-hidden="true">&#9776;</span>';
 
   const navWrapper = navContainer.parentElement;
   if (navWrapper) {
@@ -52,9 +52,9 @@ function initMobileNav() {
 
   toggleBtn.addEventListener('click', () => {
     const isOpen = navContainer.classList.toggle('mobile-open');
-    toggleBtn.innerHTML = isOpen 
-      ? '<i class="fa-solid fa-xmark"></i>' 
-      : '<i class="fa-solid fa-bars"></i>';
+    toggleBtn.innerHTML = isOpen
+      ? '<span aria-hidden="true">&#10005;</span>'
+      : '<span aria-hidden="true">&#9776;</span>';
     toggleBtn.setAttribute('aria-expanded', isOpen);
   });
 
@@ -62,7 +62,7 @@ function initMobileNav() {
     link.addEventListener('click', () => {
       navContainer.classList.remove('mobile-open');
       if (toggleBtn) {
-        toggleBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        toggleBtn.innerHTML = '<span aria-hidden="true">&#9776;</span>';
         toggleBtn.setAttribute('aria-expanded', 'false');
       }
     });

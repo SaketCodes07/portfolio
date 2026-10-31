@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="effects.css" />
     <link rel="stylesheet" href="about.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
@@ -89,7 +90,7 @@
 
                 <!-- Work Experience Section -->
                 <div class="block" style="margin-top: 4rem;">
-                    <h2 class="page-title" style="font-size: 1.8rem;">Work <span class="accent-text">Experience</span></h2>
+                    <h2 class="page-title" style="font-size: 1.8rem;">💼 Work <span class="accent-text">Experience</span></h2>
                     
                     <div class="timeline">
                         
@@ -99,7 +100,7 @@
                             <div class="card timeline-content" data-tilt>
                                 <div class="timeline-header">
                                     <div>
-                                        <h3 class="timeline-role">AI &amp; Automation Intern</h3>
+                                        <h3 class="timeline-role">🤖 AI &amp; Automation Intern</h3>
                                         <p class="timeline-company"><i class="fa-solid fa-building"></i> Vacations MadCap · Internship</p>
                                     </div>
                                     <span class="timeline-meta"><i class="fa-regular fa-calendar"></i> Sep 2026 – Present</span>
@@ -123,7 +124,7 @@
                             <div class="card timeline-content" data-tilt>
                                 <div class="timeline-header">
                                     <div>
-                                        <h3 class="timeline-role">AI / ML Intern</h3>
+                                        <h3 class="timeline-role">🧠 AI / ML Intern</h3>
                                         <p class="timeline-company"><i class="fa-solid fa-building"></i> FlyRank AI · Internship</p>
                                     </div>
                                     <span class="timeline-meta"><i class="fa-regular fa-calendar"></i> Jul 2026 – Sep 2026 · 3 mos</span>
@@ -146,7 +147,7 @@
                             <div class="card timeline-content" data-tilt>
                                 <div class="timeline-header">
                                     <div>
-                                        <h3 class="timeline-role">Python for Data Science + ML Intern</h3>
+                                        <h3 class="timeline-role">📊 Python for Data Science + ML Intern</h3>
                                         <p class="timeline-company"><i class="fa-solid fa-building"></i> 3Skill · Internship</p>
                                     </div>
                                     <span class="timeline-meta"><i class="fa-regular fa-calendar"></i> Jun 2026 – Jul 2026 · 2 mos</span>
@@ -169,7 +170,7 @@
                             <div class="card timeline-content" data-tilt>
                                 <div class="timeline-header">
                                     <div>
-                                        <h3 class="timeline-role">Computer Vision &amp; ML Trainee</h3>
+                                        <h3 class="timeline-role">🚦 Computer Vision &amp; ML Trainee</h3>
                                         <p class="timeline-company"><i class="fa-solid fa-graduation-cap"></i> GTBIT Industrial Training</p>
                                     </div>
                                     <span class="timeline-meta"><i class="fa-regular fa-calendar"></i> Jul 2025 – Sep 2025</span>
@@ -191,14 +192,14 @@
 
                 <!-- Education Section -->
                 <div class="block" style="margin-top: 4rem;">
-                    <h2 class="page-title" style="font-size: 1.8rem;"><span class="accent-text">Education</span></h2>
+                    <h2 class="page-title" style="font-size: 1.8rem;">🎓 <span class="accent-text">Education</span></h2>
                     <div class="timeline">
                         <div class="timeline-item reveal">
                             <div class="timeline-dot"></div>
                             <div class="card timeline-content" data-tilt>
                                 <div class="timeline-header">
                                     <div>
-                                        <h3 class="timeline-role">B.Tech, Information Technology (AI &amp; ML)</h3>
+                                        <h3 class="timeline-role">🎓 B.Tech, Information Technology (AI &amp; ML)</h3>
                                         <p class="timeline-company"><i class="fa-solid fa-graduation-cap"></i> Guru Tegh Bahadur Institute of Technology, GGSIPU</p>
                                     </div>
                                     <span class="timeline-meta"><i class="fa-regular fa-calendar"></i> 2023 – 2027</span>
@@ -239,7 +240,7 @@
     </div>
 
     <footer class="site-footer">
-        <span>&copy; 2026 Saket Saurabh &middot; Delhi, India</span>
+        <span>&copy; 2026 Saket Saurabh &middot; Built with 💙 in Delhi</span>
         <div class="footer-links">
             <a href="mailto:nevergiveup0867@gmail.com">Email</a>
             <a href="https://www.linkedin.com/in/saket-saurabh-012956291" target="_blank" rel="noopener">LinkedIn</a>
@@ -249,10 +250,16 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="effects.js"></script>
     <script>
         const box = document.getElementById('hireBox');
         const readout = document.getElementById('readout');
         box.addEventListener('change', () => {
+            if (box.checked && window.burstEmoji) {
+                const r = box.getBoundingClientRect();
+                window.burstEmoji('🤝', r.left + r.width / 2, r.top + r.height / 2);
+                window.burstEmoji('🎉', r.left + r.width / 2, r.top + r.height / 2);
+            }
             readout.innerHTML = box.checked
                 ? 'MATCH: <span class="val" style="color:#38bdf8; font-weight:600;">98% confidence</span>'
                 : 'STATUS: <span class="val">awaiting input</span>';

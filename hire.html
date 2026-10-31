@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="effects.css">
     <link rel="stylesheet" href="hire.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
@@ -150,7 +151,7 @@
         </div>
 
         <footer class="site-footer">
-            <span>&copy; 2026 Saket Saurabh</span>
+            <span>&copy; 2026 Saket Saurabh &middot; Built with 💙 in Delhi</span>
             <div class="footer-links">
                 <a href="https://www.linkedin.com/in/saket-saurabh-012956291" target="_blank" rel="noopener" aria-label="LinkedIn profile">LinkedIn</a>
                 <a href="https://github.com/SAKET-SAURABH-07" target="_blank" rel="noopener" aria-label="GitHub profile">GitHub</a>
@@ -160,6 +161,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="effects.js"></script>
     <script>
       let url = 'https://formspree.io/f/xdarbdwg';
       let form = document.querySelector('#form');
@@ -179,15 +181,16 @@
           .then((data) => {
             submitButton.innerHTML = '<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>';
             if (data.ok) {
-              document.getElementById("res").innerHTML = '<div style="padding:0.8rem 1rem; border-radius:10px; background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.3); color:#34d399;"><i class="fa-solid fa-circle-check"></i> Thanks! Your message has been received — I\'ll get back to you soon.</div>';
+              document.getElementById("res").innerHTML = '<div style="padding:0.8rem 1rem; border-radius:10px; background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.3); color:#34d399;"><i class="fa-solid fa-circle-check"></i> 🎉 Thanks! Your message has been received — I\'ll get back to you soon.</div>';
               form.reset();
+              if (window.burstEmoji) window.burstEmoji('🎉');
             } else {
-              document.getElementById("res").innerHTML = '<div style="padding:0.8rem 1rem; border-radius:10px; background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3); color:#f87171;"><i class="fa-solid fa-circle-exclamation"></i> Something went wrong — try again.</div>';
+              document.getElementById("res").innerHTML = '<div style="padding:0.8rem 1rem; border-radius:10px; background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3); color:#f87171;"><i class="fa-solid fa-circle-exclamation"></i> 😕 Something went wrong — try again.</div>';
             }
           })
           .catch((error) => {
             submitButton.innerHTML = '<span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>';
-            document.getElementById("res").innerHTML = '<div style="padding:0.8rem 1rem; border-radius:10px; background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3); color:#f87171;"><i class="fa-solid fa-circle-exclamation"></i> Something went wrong — try again.</div>';
+            document.getElementById("res").innerHTML = '<div style="padding:0.8rem 1rem; border-radius:10px; background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3); color:#f87171;"><i class="fa-solid fa-circle-exclamation"></i> 😕 Something went wrong — try again.</div>';
             console.error('Error:', error);
           });
       });

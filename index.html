@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="effects.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
@@ -67,8 +68,9 @@
                     </a>
                 </div>
 
-                <p class="intro">Hi, I am <span>Saket Saurabh</span></p>
+                <p class="intro">👋 Hi, I am <span>Saket Saurabh</span></p>
                 <h1 class="hero-title">Software Engineer<span class="cursor">_</span></h1>
+                <p class="role-line" aria-label="I build backend APIs, AI agents, computer vision systems and developer tools">I build <span class="role-word" data-rotate='["backend APIs","AI agents","RAG assistants","computer-vision systems","developer tools"]'>backend APIs</span><span class="role-caret" aria-hidden="true"></span></p>
                 
                 <p class="detail">
                     B.Tech IT (AI &amp; ML) student at GTBIT with an 8.99 CGPA. I build backend APIs, developer tools and AI systems, and I currently work as an AI &amp; Automation Intern at Vacations MadCap.
@@ -165,10 +167,74 @@
             </div>
 
         </div>
+
+        <!-- Featured Work Slider -->
+        <section class="featured" aria-label="Featured projects">
+            <div class="featured-head">
+                <div>
+                    <h2>✨ Featured work</h2>
+                    <p>Swipe, drag or use the arrows. Each one links to a full engineering report.</p>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn" type="button" data-slide="prev" aria-label="Previous project">←</button>
+                    <button class="slider-btn" type="button" data-slide="next" aria-label="Next project">→</button>
+                </div>
+            </div>
+            <div class="slider" tabindex="0" aria-roledescription="carousel">
+                <article class="slide" style="--slide-glow:rgba(45,212,191,0.16);">
+                    <div class="slide-emoji" aria-hidden="true">🛡️</div>
+                    <h3>Aster &amp; Row Support Agent</h3>
+                    <p>Grounded, privacy-safe AI support agent that resists prompt injection and conflicting policies.</p>
+                    <span class="slide-stat">Evals 11/22 → 22/22 · 23 tests passing</span>
+                    <a class="slide-link" href="project.html">Read the project report <span>→</span></a>
+                </article>
+                <article class="slide" style="--slide-glow:rgba(251,113,133,0.16);">
+                    <div class="slide-emoji" aria-hidden="true">🏠</div>
+                    <h3>California Housing ML Studio</h3>
+                    <p>Random Forest served through FastAPI with validated JSON and batch CSV predictions, plus a live dashboard.</p>
+                    <span class="slide-stat">FastAPI · Pydantic · Render</span>
+                    <a class="slide-link" href="project.html">Read the project report <span>→</span></a>
+                </article>
+                <article class="slide" style="--slide-glow:rgba(129,140,248,0.18);">
+                    <div class="slide-emoji" aria-hidden="true">🧩</div>
+                    <h3>ResuMatch (n8n + Groq)</h3>
+                    <p>15-node workflow that matches a resume against many job descriptions without hallucinating experience.</p>
+                    <span class="slide-stat">84/100 match in ≈2.1 s</span>
+                    <a class="slide-link" href="project.html">Read the project report <span>→</span></a>
+                </article>
+                <article class="slide" style="--slide-glow:rgba(52,211,153,0.16);">
+                    <div class="slide-emoji" aria-hidden="true">⚽</div>
+                    <h3>TactiVision-AI</h3>
+                    <p>YOLOv8 + ByteTrack football pipeline with jersey-colour team classification.</p>
+                    <span class="slide-stat">YOLOv8 · ByteTrack · OpenCV</span>
+                    <a class="slide-link" href="project.html">Read the project report <span>→</span></a>
+                </article>
+                <article class="slide" style="--slide-glow:rgba(251,191,36,0.16);">
+                    <div class="slide-emoji" aria-hidden="true">🚦</div>
+                    <h3>Signboard Recognition</h3>
+                    <p>Road-sign detector trained on 2,390 images; earned a GTBIT Letter of Recommendation.</p>
+                    <span class="slide-stat">mAP@0.5 95.2% · P 93.8% · R 91.5%</span>
+                    <a class="slide-link" href="project.html">Read the project report <span>→</span></a>
+                </article>
+                <article class="slide" style="--slide-glow:rgba(56,189,248,0.16);">
+                    <div class="slide-emoji" aria-hidden="true">🔥</div>
+                    <h3>Geetlit</h3>
+                    <p>Logs solved LeetCode problems and commits them to GitHub from the browser, no backend.</p>
+                    <span class="slide-stat">GitHub REST API · Local Storage</span>
+                    <a class="slide-link" href="project.html">Read the project report <span>→</span></a>
+                </article>
+            </div>
+            <div class="slider-dots"></div>
+        </section>
+
+        <!-- Tech Marquee -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track"><span>Python</span><span>C++</span><span>FastAPI</span><span>scikit-learn</span><span>TensorFlow</span><span>OpenCV</span><span>YOLOv8</span><span>LangChain</span><span>ChromaDB</span><span>RAG</span><span>n8n</span><span>Docker</span><span>SQL</span><span>Git</span><span>JavaScript</span><span>Streamlit</span><span>Python</span><span>C++</span><span>FastAPI</span><span>scikit-learn</span><span>TensorFlow</span><span>OpenCV</span><span>YOLOv8</span><span>LangChain</span><span>ChromaDB</span><span>RAG</span><span>n8n</span><span>Docker</span><span>SQL</span><span>Git</span><span>JavaScript</span><span>Streamlit</span></div>
+        </div>
     </main>
 
     <footer class="site-footer">
-        <span>&copy; 2026 Saket Saurabh &middot; Delhi, India</span>
+        <span>&copy; 2026 Saket Saurabh &middot; Built with 💙 in Delhi</span>
         <div class="footer-links">
             <a href="mailto:nevergiveup0867@gmail.com">Email</a>
             <a href="https://www.linkedin.com/in/saket-saurabh-012956291" target="_blank" rel="noopener">LinkedIn</a>
@@ -178,5 +244,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="effects.js"></script>
 </body>
 </html>
