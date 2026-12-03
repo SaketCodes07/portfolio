@@ -1,0 +1,92 @@
+/* ============================================
+   Skills Page Styles — Saket Saurabh
+   ============================================ */
+
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  background: var(--accent-blue);
+  color: var(--bg-dark);
+  margin-top: 1.25rem;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.btn-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px var(--accent-blue-dim);
+  color: var(--bg-dark);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.skill-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.skill-chip {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.skill-chip:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.skill-chip-accent {
+  border-color: rgba(245, 245, 245, 0.3);
+  color: var(--accent-blue);
+  background: var(--accent-blue-dim);
+}
+
+.skill-chip-violet {
+  border-color: rgba(245, 245, 245, 0.3);
+  color: var(--accent-violet);
+  background: rgba(245, 245, 245, 0.12);
+}
+
+.skill-chip-cyan {
+  border-color: rgba(245, 245, 245, 0.3);
+  color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+}
+
+.footer-note {
+  margin-top: 3rem;
+}
+
+@media (max-width: 700px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}

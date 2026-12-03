@@ -1,0 +1,162 @@
+/* ============================================
+   Projects Page Styles — Saket Saurabh
+   ============================================ */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+/* ALL cards have uniform grid size — NO span 1/-1 */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+  grid-column: auto !important;
+}
+
+/* Project Card Header Layout */
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+/* Featured / Standard Tag */
+.project-tag {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--accent-blue-dim, rgba(245, 245, 245, 0.12));
+  color: var(--accent-blue, #f5f5f5);
+  border: 1px solid rgba(245, 245, 245, 0.3);
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+/* LATEST PROJECTS: Reddish / Rose-Coral Ambient Glow Highlights */
+.project-card.latest-project,
+.project-card.latest {
+  border-color: rgba(245, 245, 245, 0.4);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(10, 10, 10, 0.9));
+  box-shadow: 0 10px 30px -10px rgba(245, 245, 245, 0.15);
+}
+
+.project-card.latest-project:hover,
+.project-card.latest:hover {
+  border-color: #f5f5f5;
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7),
+              0 0 35px -8px rgba(245, 245, 245, 0.35);
+}
+
+/* Reddish Badge Tag for Latest Projects */
+.project-tag.latest-tag {
+  background: rgba(245, 245, 245, 0.15) !important;
+  color: #f5f5f5 !important;
+  border-color: rgba(245, 245, 245, 0.4) !important;
+}
+
+/* Project Title */
+.project-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.3rem;
+}
+
+/* Meta info */
+.project-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-blue, #f5f5f5);
+  margin: 0 0 0.85rem;
+  line-height: 1.5;
+}
+
+.project-card.latest-project .project-meta {
+  color: #f5f5f5;
+}
+
+/* Project description */
+.project-card p:not(.project-meta) {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+/* Engineering Highlight Box */
+.engineering-highlight-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin: 0.85rem 0 1rem;
+  font-size: 0.86rem;
+}
+
+.engineering-highlight-box h4 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan, #f5f5f5);
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Links */
+.project-card a {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-blue, #f5f5f5);
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.project-card.latest-project a {
+  color: #f5f5f5;
+}
+
+.project-card a:hover {
+  color: #f5f5f5;
+  text-decoration: underline;
+}
+
+.project-card.latest-project a:hover {
+  color: #f5f5f5;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .card-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

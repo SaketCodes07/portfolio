@@ -1,0 +1,77 @@
+/* ============================================
+   Visual effects layer: morphs, flows, slides, emoji
+   Everything here is progressive enhancement and is
+   switched off for prefers-reduced-motion users.
+   ============================================ */
+
+/* ---------- Smooth page-to-page morph (Chrome/Edge/Safari 18+) ---------- */
+@view-transition { navigation: auto; }
+
+.site-header { view-transition-name: site-header; }
+
+::view-transition-old(root) { animation: vtOut 0.22s ease both; }
+::view-transition-new(root) { animation: vtIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes vtOut { to { opacity: 0; transform: translateY(-10px) scale(0.99); filter: blur(4px); } }
+@keyframes vtIn  { from { opacity: 0; transform: translateY(14px) scale(0.99); filter: blur(4px); } }
+
+
+
+/* ---------- Staggered chip pop-in when a card enters the viewport ---------- */
+.card.visible .skill-chip,
+.card.visible .project-tag {
+  animation: chipIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to   { opacity: 1; transform: none; }
+}
+.skill-chip { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.skill-chip:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 18px -8px rgba(245, 245, 245, 0.6); }
+
+/* ---------- Timeline glow ---------- */
+.timeline-dot { animation: dotPulse 2.6s ease-in-out infinite; }
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 6px var(--accent-blue); }
+  50%      { box-shadow: 0 0 16px 3px var(--accent-blue); }
+}
+
+/* ---------- Buttons: sheen sweep ---------- */
+.btn-primary, .btn-secondary, .btn-download { position: relative; overflow: hidden; }
+.btn-primary::after, .btn-download::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.btn-primary:hover::after, .btn-download:hover::after { left: 130%; }
+
+/* Featured projects grid styles live in style.css */
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .hero-grid[data-enter] .hero-left > *,
+  .hero-grid[data-enter] .hero-right-profile,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Keep the header tidy on small phones */
+@media (max-width: 560px) {
+  .status-pill { display: none; }
+}
+
+.mobile-nav-toggle { font-size: 1.5rem; line-height: 1; min-width: 44px; min-height: 44px; }

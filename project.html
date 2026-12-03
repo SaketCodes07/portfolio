@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23000000%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial%27 font-size=%2728%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23f5f5f5%27%3ESS%3C/text%3E%3C/svg%3E">
+    <link rel="canonical" href="https://saketcodes07.github.io/project.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Saket Saurabh">
+    <meta property="og:title" content="Projects — Saket Saurabh">
+    <meta property="og:description" content="Software engineering projects, developer tools, full-stack apps, and AI/ML systems built by Saket Saurabh.">
+    <meta property="og:url" content="https://saketcodes07.github.io/project.html">
+    <meta name="twitter:card" content="summary">
+    <title>Projects — Saket Saurabh</title>
+    <meta name="description" content="Software engineering projects, developer tools, full-stack apps, and AI/ML systems built by Saket Saurabh." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="effects.css" />
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div id="three-canvas" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Floating Glass Header -->
+    <header class="site-header">
+        <nav class="nav-wrapper">
+            <a href="index.html" class="brand-badge">Saket Saurabh</a>
+
+            <ul class="navlist">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="project.html" class="active">Projects</a></li>
+                <li><a href="interests.html">Certifications</a></li>
+                <li><a href="hire.html">Contact</a></li>
+            </ul>
+
+            <a href="hire.html" class="status-pill">
+                <span class="status-dot"></span>
+                <span>Open for SDE &amp; AI Roles</span>
+            </a>
+        </nav>
+    </header>
+
+    <div class="page-shell" id="main">
+        <div class="page-header">
+            <p class="eyebrow">Engineering Showcase</p>
+            <h1 class="page-title">Featured <span class="accent-text">Projects</span>.</h1>
+            <p class="page-sub">Backend services, developer tools, GenAI systems and computer vision projects, each with the engineering decisions behind it.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="project-filters">
+            <button class="project-filter-btn active" data-filter="all">All Projects</button>
+            <button class="project-filter-btn" data-filter="sde">Software Engineering</button>
+            <button class="project-filter-btn" data-filter="tools">Developer Tools</button>
+            <button class="project-filter-btn" data-filter="fullstack">Full-Stack &amp; Web</button>
+            <button class="project-filter-btn" data-filter="aiml">AI / ML</button>
+            <button class="project-filter-btn" data-filter="cv">Computer Vision</button>
+        </div>
+
+        <!-- Uniform Grid of All Projects -->
+        <div class="projects-grid">
+
+            <!-- 1. California Housing ML & FastAPI Studio -->
+            <div class="card project-card latest-project" data-tilt data-category="aiml sde fullstack tools" data-project-id="california-housing">
+                <div>
+                    <div class="card-header-row">
+                        <h3><i class="fa-solid fa-house-laptop" style="color:#f5f5f5;"></i> California Housing ML &amp; FastAPI Studio</h3>
+                        <span class="project-tag latest-tag"><i class="fa-solid fa-fire"></i> Latest · Full-Stack ML</span>
+                    </div>
+
+                    <p class="project-meta">Aug 2026 · Python, FastAPI, Scikit-Learn, Joblib, Pydantic, Render, GitHub Pages</p>
+
+                    <p>
+                        Full-stack ML deployment project serving California Housing price predictions through a FastAPI REST API and a static HTML dashboard. Supports single JSON predictions and batch CSV uploads.
+                    </p>
+
+                    <div class="engineering-highlight-box">
+                        <h4><i class="fa-solid fa-gears"></i> Key Engineering</h4>
+                        <p style="margin: 0; color: var(--text-secondary);">
+                            Random Forest Regressor (100 trees, 8 features, 80/20 split), Pydantic validation, StreamingResponse CSV output, automated endpoint tests, Render backend + GitHub Pages frontend.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="california-housing">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://saket-saurabh-07.github.io/FastAPI-Project_MLmodel-deployement/" target="_blank" rel="noopener">
+                        Live Studio <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <a href="https://github.com/SAKET-SAURABH-07/FastAPI-Project_MLmodel-deployement" target="_blank" rel="noopener">
+                        GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Geetlit -->
+            <div class="card project-card latest-project" data-tilt data-category="sde tools fullstack" data-project-id="geetlit">
+                <div>
+                    <div class="card-header-row">
+                        <h3><i class="fa-solid fa-code-commit" style="color:#f5f5f5;"></i> Geetlit</h3>
+                        <span class="project-tag latest-tag"><i class="fa-solid fa-fire"></i> Latest · Dev Tool</span>
+                    </div>
+
+                    <p class="project-meta">Jul 2026 · HTML, CSS, JS, GitHub API, Local Storage</p>
+
+                    <p>
+                        Browser-based LeetCode progress logger that generates Markdown logs and commits them to a GitHub repository, with bulk import and sync-status tracking. No backend needed.
+                    </p>
+
+                    <div class="engineering-highlight-box">
+                        <h4><i class="fa-solid fa-gears"></i> Key Engineering</h4>
+                        <p style="margin: 0; color: var(--text-secondary);">
+                            GitHub REST API commit automation, local data persistence, Markdown log generation, and sync state tracking.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="geetlit">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://github.com/SAKET-SAURABH-07/Geetlit" target="_blank" rel="noopener">
+                        GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. TactiVision AI -->
+            <div class="card project-card latest-project" data-tilt data-category="aiml cv sde" data-project-id="tactivision">
+                <div>
+                    <div class="card-header-row">
+                        <h3>TactiVision-AI</h3>
+                        <span class="project-tag latest-tag"><i class="fa-solid fa-fire"></i> Latest · AI / CV</span>
+                    </div>
+                    <p class="project-meta">Jul 2026 · Python, YOLOv8, OpenCV, Computer Vision</p>
+                    <p>
+                        Football player detection, tracking and team classification built on YOLOv8 + ByteTrack, with a clean modular pipeline (detector → team classifier → analyzer → visualizer).
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="tactivision">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://github.com/SAKET-SAURABH-07/TactiVision-AI" target="_blank" rel="noopener">
+                        GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. Resume Assistant RAG Chatbot -->
+            <div class="card project-card latest-project" data-tilt data-category="sde fullstack aiml" data-project-id="resume-rag">
+                <div>
+                    <div class="card-header-row">
+                        <h3>Resume Assistant RAG</h3>
+                        <span class="project-tag latest-tag"><i class="fa-solid fa-fire"></i> Latest · RAG / AI</span>
+                    </div>
+                    <p class="project-meta">2026 · Python, LangChain, HuggingFace, ChromaDB</p>
+                    <p>
+                        RAG chatbot assistant for resume querying. Uses Chroma Vector DB for contextual retrieval, LangChain, and terminal CLI + web UI.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="resume-rag">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://github.com/SAKET-SAURABH-07/ChatBot-RaG-Project" target="_blank" rel="noopener">
+                        GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+
+            <div class="card project-card latest-project" data-tilt data-category="aiml sde tools" data-project-id="aster-row">
+                <div>
+                    <div class="card-header-row">
+                        <h3>Aster &amp; Row Support Agent</h3>
+                        <span class="project-tag latest-tag"><i class="fa-solid fa-fire"></i> Latest · GenAI</span>
+                    </div>
+                    <p class="project-meta">2026 · Python, FastAPI, BM25, pytest</p>
+                    <p>
+                        Grounded, privacy-safe AI support agent that handles conflicting policies and prompt injection. Evaluation suite went from 11/22 to 22/22, backed by 23 passing tests and a bug diary.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="aster-row">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                </div>
+            </div>
+
+            <div class="card project-card latest-project" data-tilt data-category="aiml tools" data-project-id="resumatch">
+                <div>
+                    <div class="card-header-row">
+                        <h3>ResuMatch</h3>
+                        <span class="project-tag latest-tag"><i class="fa-solid fa-fire"></i> Latest · AI Automation</span>
+                    </div>
+                    <p class="project-meta">2026 · n8n, Docker, Groq, Cloudflare Tunnel</p>
+                    <p>
+                        15-node n8n workflow that scores a resume against many job descriptions with anti-hallucination prompting and schema-enforced JSON output.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="resumatch">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://github.com/SAKET-SAURABH-07/n8n-ResuMatch-Project-" target="_blank" rel="noopener">
+                        GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card project-card latest-project" data-tilt data-category="aiml tools" data-project-id="cpu-lab">
+                <div>
+                    <div class="card-header-row">
+                        <h3>CPU Inference Lab</h3>
+                        <span class="project-tag latest-tag"><i class="fa-solid fa-fire"></i> Latest · LLM Systems</span>
+                    </div>
+                    <p class="project-meta">Oct 2026 · Python, llama.cpp</p>
+                    <p>
+                        Prediction-first benchmarking of a quantized LLM on a desktop CPU, with raw data, pinned builds and tested analysis code. Baseline: 45.4 tok/s decode.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="cpu-lab">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://github.com/SAKET-SAURABH-07/cpu-inference-ollama_lab" target="_blank" rel="noopener">
+                        GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card project-card" data-tilt data-category="aiml" data-project-id="flyrank-search">
+                <div>
+                    <div class="card-header-row">
+                        <h3>Search Intelligence (FlyRank)</h3>
+                        <span class="project-tag ">Internship</span>
+                    </div>
+                    <p class="project-meta">Jul – Sep 2026 · Python, Pandas, scikit-learn</p>
+                    <p>
+                        Predicted search-trend direction and flagged potential search decay using time-aware validation, then turned results into ranked recommendations.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="flyrank-search">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                </div>
+            </div>
+
+            <div class="card project-card" data-tilt data-category="aiml" data-project-id="fake-job">
+                <div>
+                    <div class="card-header-row">
+                        <h3>Fake Job Posting Detection</h3>
+                        <span class="project-tag ">NLP / ML</span>
+                    </div>
+                    <p class="project-meta">2026 · Python, scikit-learn, TF-IDF, Chart.js</p>
+                    <p>
+                        Benchmarked 7 models on 17,880 postings (best: Linear SVM, F1 0.836) and shipped a Logistic Regression model that predicts in the browser, no server needed.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="fake-job">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5. Signboard Recognition -->
+            <div class="card project-card" data-tilt data-category="cv aiml sde" data-project-id="signboard-rec">
+                <div>
+                    <div class="card-header-row">
+                        <h3>Signboard Recognition</h3>
+                        <span class="project-tag">Industrial LOR</span>
+                    </div>
+                    <p class="project-meta">Jul 2025 – Sep 2025 · Python, YOLOv8x, OpenCV</p>
+                    <p>
+                        Team project (3 members) detecting road signs with YOLOv8x and OpenCV. I trained, tuned and evaluated the model: mAP@0.5 95.2%, precision 93.8%, recall 91.5% on 2,390 images. Earned a GTBIT Letter of Recommendation.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="signboard-rec">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://github.com/SAKET-SAURABH-07/Road_Signs_Detection_HE3" target="_blank" rel="noopener">
+                        GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 6. SGPA / CGPA Predictor -->
+            <div class="card project-card" data-tilt data-category="fullstack aiml sde" data-project-id="cgpa-predictor">
+                <div>
+                    <div class="card-header-row">
+                        <h3>SGPA / CGPA Predictor</h3>
+                        <span class="project-tag">ML Web App</span>
+                    </div>
+                    <p class="project-meta">Jun 2025 – Jul 2025 · Python, Scikit-learn, Streamlit</p>
+                    <p>
+                        Benchmarked 5 regression models (Linear, Ridge, Lasso, Random Forest, SVR), picked the best by R² &amp; MSE and deployed it as a Streamlit app with live sliders.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="cgpa-predictor">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://cgpa-predictor-made-by-saketsaurabh.streamlit.app/" target="_blank" rel="noopener">
+                        Live Streamlit App <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 7. Face Recognition Attendance -->
+            <div class="card project-card" data-tilt data-category="cv sde" data-project-id="face-recognition">
+                <div>
+                    <div class="card-header-row">
+                        <h3>Face Recognition System</h3>
+                        <span class="project-tag">Computer Vision</span>
+                    </div>
+                    <p class="project-meta">2024 · Python, OpenCV, face_recognition</p>
+                    <p>
+                        Automated attendance logging using real-time webcam face detection and recognition with timestamped CSV exports.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="face-recognition">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://github.com/SAKET-SAURABH-07/FACE_RECOGNITION_SYSTEM" target="_blank" rel="noopener">
+                        GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 8. Hand Gesture Login -->
+            <div class="card project-card" data-tilt data-category="cv sde" data-project-id="hand-gesture">
+                <div>
+                    <div class="card-header-row">
+                        <h3>Hand Gesture Login</h3>
+                        <span class="project-tag">System App</span>
+                    </div>
+                    <p class="project-meta">Python, OpenCV, MediaPipe, SQLite</p>
+                    <p>
+                        Authentication system using hand gestures as passwords with real-time recognition, SQLite database integration, and EXE packaging.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="hand-gesture">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://drive.google.com/file/d/1-qCGlEI02FRFd8XFB86Nb-iHqriInMtF/view?usp=sharing" target="_blank" rel="noopener">
+                        Download EXE <i class="fa-solid fa-download"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 9. PDF to Text Extractor -->
+            <div class="card project-card" data-tilt data-category="tools fullstack" data-project-id="pdf-extractor">
+                <div>
+                    <div class="card-header-row">
+                        <h3>PDF to Text Extractor</h3>
+                        <span class="project-tag">OCR Utility</span>
+                    </div>
+                    <p class="project-meta">HTML, CSS, JavaScript, Tesseract.js</p>
+                    <p>
+                        In-browser OCR tool for extracting text from scanned PDFs with drag-and-drop support and client-side processing.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="pdf-extractor">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://saket-saurabh-07.github.io/pdf-extractor-saket/" target="_blank" rel="noopener">
+                        Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 10. Text-to-Speech Generator -->
+            <div class="card project-card" data-tilt data-category="tools" data-project-id="text-to-speech">
+                <div>
+                    <div class="card-header-row">
+                        <h3>Text-to-Speech App</h3>
+                        <span class="project-tag">Mobile App</span>
+                    </div>
+                    <p class="project-meta">Kotlin, Android Studio, TextToSpeech API</p>
+                    <p>
+                        Lightweight accessibility-focused Android app converting typed text into real-time speech synthesis.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="text-to-speech">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://www.dropbox.com/scl/fi/dj7hgouyiwnpwlt4uytoz/texttospeech.apk?rlkey=obk1rwci66y99ydey8egxhovl&st=l0ah8li1&dl=0" target="_blank" rel="noopener">
+                        Download APK <i class="fa-solid fa-download"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 11. Portfolio Site -->
+            <div class="card project-card" data-tilt data-category="fullstack sde" data-project-id="portfolio-website">
+                <div>
+                    <div class="card-header-row">
+                        <h3>Portfolio Website</h3>
+                        <span class="project-tag">Web Engineering</span>
+                    </div>
+                    <p class="project-meta">HTML5, CSS3, JavaScript (ES6+)</p>
+                    <p>
+                        Dark-themed developer portfolio with lightboxes, project filters, live LeetCode stats, a working contact form and a responsive layout.
+                    </p>
+                </div>
+                <div class="project-links-row" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+                    <button class="btn-report-trigger" data-project-id="portfolio-website">
+                        <i class="fa-solid fa-file-lines"></i> Project Report
+                    </button>
+                    <a href="https://github.com/SaketCodes07/portfolio" target="_blank" rel="noopener">
+                        GitHub Repo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <span>&copy; 2026 Saket Saurabh &middot; Delhi</span>
+        <div class="footer-links">
+            <a href="mailto:nevergiveup0867@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/saket-saurabh-012956291" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/SAKET-SAURABH-07" target="_blank" rel="noopener">GitHub</a>
+            <a href="Saket_Saurabh_Resume_ATS.pdf" download>Resume</a>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="scene.js"></script>
+    <script src="script.js"></script>
+    <script src="effects.js"></script>
+</body>
+</html>

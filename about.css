@@ -1,0 +1,196 @@
+/* ============================================
+   About Page Styles — Saket Saurabh
+   ============================================ */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.content .text {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  font-size: 1.02rem;
+  margin-bottom: 1.25rem;
+}
+
+.content .text strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.content .text .highlight {
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  row-gap: 0.85rem; /* Strict vertical gap to prevent overlapping lines */
+  align-items: center;
+  margin-top: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.btn-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--bg-dark);
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  padding: 0.85rem 1.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-top: 1rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 25px -8px var(--accent-blue-dim);
+}
+
+.btn-linkedin:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px var(--accent-blue-dim);
+  color: var(--bg-dark);
+}
+
+/* Interactive Hire Calculator Widget */
+#app {
+  position: sticky;
+  top: 6rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: border-color 0.3s ease;
+}
+
+.frame {
+  position: relative;
+  border: 1px dashed var(--border-subtle);
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.35s ease;
+}
+
+.corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent-blue);
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.corner.tl { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+.corner.tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+.corner.bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+.corner.br { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+.hire-text {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--text-primary);
+}
+
+.ht2 {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.readout {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+}
+
+.checker {
+  display: inline-block;
+  position: relative;
+  width: 64px;
+  height: 64px;
+  cursor: pointer;
+}
+
+.checkbox {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.check-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.3s ease;
+}
+
+.checkmark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkmark svg {
+  width: 30px;
+  height: 30px;
+}
+
+.checkmark path {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.05s;
+}
+
+.checkbox:checked ~ .check-bg {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  border-color: transparent;
+  box-shadow: 0 0 25px var(--accent-blue-dim);
+}
+
+.checkbox:checked ~ .checkmark path {
+  stroke-dashoffset: 0;
+}
+
+.checkbox:hover ~ .check-bg {
+  border-color: var(--accent-blue);
+}
+
+#app:has(.checkbox:checked) .frame {
+  border-style: solid;
+  border-color: var(--accent-blue);
+  background: rgba(245, 245, 245, 0.04);
+}
+
+#app:has(.checkbox:checked) .corner {
+  border-color: var(--accent-blue);
+  opacity: 1;
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  #app {
+    position: relative;
+    top: 0;
+  }
+}
