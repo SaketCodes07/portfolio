@@ -1,6 +1,6 @@
 # Saket Saurabh — Portfolio
 
-Static portfolio site: **https://saketcodes07.github.io**
+Static portfolio site: **https://saketcodes07.github.io/portfolio/**
 
 Plain HTML, CSS and JavaScript, no build step. Host it on GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder).
 
